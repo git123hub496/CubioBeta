@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "GameMap": {
+      "title": "GameMap",
+      "description": "A user-created and verified platformer level",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Name of the map",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of the challenge",
+          "maxLength": 240
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Custom nickname of creator",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Anonymous or user ID of creator",
+          "maxLength": 128
+        },
+        "elementsJson": {
+          "type": "string",
+          "description": "JSON serialized platformer map elements data",
+          "maxLength": 200000
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether the creator successfully beat the level"
+        },
+        "verifiedTimeMs": {
+          "type": "number",
+          "description": "Author completion time in milliseconds"
+        },
+        "playCount": {
+          "type": "number",
+          "description": "Number of times level was played"
+        },
+        "clearCount": {
+          "type": "number",
+          "description": "Number of successful completions"
+        },
+        "likesCount": {
+          "type": "number",
+          "description": "Number of star ratings or likes"
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Difficulty tag",
+          "enum": ["Easy", "Normal", "Hard", "Insane"]
+        },
+        "theme": {
+          "type": "string",
+          "description": "Visual theme of the map",
+          "enum": ["Grassland", "Volcano", "Cyber", "Underground"]
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of publication"
+        }
+      },
+      "required": ["title", "authorName", "elementsJson", "verified"]
+    }
+  },
+  "firestore": {
+    "/maps/{mapId}": {
+      "schema": {
+        "$ref": "#/entities/GameMap"
+      },
+      "description": "Public published platformer maps created by players"
+    }
+  }
+}
