@@ -18,3 +18,4 @@ View your app in AI Studio: https://ai.studio/apps/43325b23-3b58-42a3-b02c-4cf66
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+# CubioBeta
